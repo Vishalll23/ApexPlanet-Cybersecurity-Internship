@@ -1,0 +1,97 @@
+APEXPLANET CYBERSECURITY INTERNSHIP
+TASK 2: NETWORK SECURITY & SCANNING
+FINAL PRACTICAL REPORT
+
+1. OBJECTIVE
+To understand network reconnaissance, port scanning, packet analysis,
+and firewall security using a controlled virtual lab environment.
+
+2. LAB ENVIRONMENT
+Scanner: Kali Linux
+Target: Metasploitable 2
+Scanner IP: 192.168.56.101
+Target IP: 192.168.56.102
+Network: VirtualBox Host-Only Network
+Tools: Nmap, Wireshark, WHOIS, NSLookup, Shodan, iptables
+
+3. RECONNAISSANCE
+Activities performed:
+- DNS lookup using nslookup
+- Domain information lookup using WHOIS
+- Google search operators (Google Dorking)
+- Shodan search
+- Host discovery using Nmap ping scan
+- Service banner identification
+
+4. NMAP SCANNING
+Scans performed:
+- TCP SYN scan
+- TCP Connect scan
+- UDP top-ports scan
+- Service version detection
+- OS detection attempt
+- Nmap output saved as a text report
+
+Key observations:
+- FTP (21), SSH (22), Telnet (23), SMTP (25), HTTP (80),
+  NetBIOS (139), and SMB (445) were among the open services.
+- FTP service identified as vsftpd 2.3.4.
+- HTTP service identified as Apache 2.2.8.
+- UDP scan reported DNS (53) as open.
+- OS detection did not provide a definitive identification.
+
+5. WIRESHARK PACKET ANALYSIS
+Activities performed:
+- HTTP traffic capture
+- FTP traffic inspection
+- DNS traffic capture
+- TCP SYN packet analysis
+
+Key observations:
+- HTTP requests and responses were visible in packet capture.
+- FTP login credentials were transmitted in plaintext in the lab.
+- DNS query traffic was observed.
+- TCP SYN and SYN-ACK packets were identified.
+
+Security observation:
+Unencrypted protocols such as FTP can expose sensitive information.
+Encrypted alternatives should be preferred.
+
+6. FIREWALL SECURITY
+Activities performed on the authorized Metasploitable lab target:
+- Inspected existing iptables rules.
+- Added a temporary DROP rule for TCP port 80.
+- Verified the port status using Nmap.
+- Removed the temporary rule and restored HTTP access.
+
+Results:
+- Before blocking: TCP port 80 was open.
+- After blocking: TCP port 80 appeared filtered.
+- After rule removal: TCP port 80 became open again.
+
+7. TOOLS USED
+- Kali Linux
+- Nmap
+- Wireshark
+- WHOIS
+- NSLookup
+- Shodan
+- iptables
+- VirtualBox
+- Metasploitable 2
+
+8. SCOPE AND LIMITATIONS
+All active scanning and firewall testing were performed within the
+authorized local virtual lab.
+
+OpenVAS vulnerability assessment was not completed and is not
+included as a completed practical or finding in this report.
+
+9. CONCLUSION
+The practical work provided hands-on experience with network
+reconnaissance, port and service discovery, packet inspection,
+and firewall rule testing. It also demonstrated the security risks
+of unencrypted network protocols and the importance of access control.
+
+END OF REPORT
+EOF
